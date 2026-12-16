@@ -111,6 +111,10 @@ body:before{display:none}.party-decor{display:none}
 /* Avoid keeping a 3D-transformed lid in a separate hit-testing layer. */
 .phone.opened .lid{animation-fill-mode:none;}
 
+
+/* RSVP dietary preferences and countdown */
+#dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:16px/1.2 Arial,sans-serif;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
+#diet .rsvp-buttons{margin:6px 0;gap:4px}#diet .rsvp-buttons button{min-height:30px}#dietStatus{min-height:0}#sent{min-height:154px;text-align:center;padding:18px 8px}#sent h1{font-size:19px}#sent .sent-icon{font-size:26px;margin:0 0 7px}.outer-lcd.countdown{gap:3px}.outer-lcd.countdown .mail{font-size:11px;letter-spacing:1px}.outer-lcd.countdown #outerText{font:bold 12px/1.15 'Courier New',monospace;white-space:nowrap;letter-spacing:-.4px}.outer-lcd.countdown #outerSub{font-size:9px!important}
 </style>
 </head>
 <body>
@@ -120,7 +124,7 @@ body:before{display:none}.party-decor{display:none}
 <div class="phone" id="phone">
 <button class="closed-phone metal" id="cover" disabled aria-label="Klaptelefoon is nog vergrendeld"><span class="antenna" aria-hidden="true"></span><span class="side-key" aria-hidden="true"></span><span class="camera" aria-hidden="true"></span><span class="outer-bezel"><span class="outer-lcd" id="outer"><span class="mail" id="outerIcon" aria-hidden="true">▯</span><span id="outerText">INSERT SIM</span><span id="outerSub" style="font-size:9px">NO SERVICE</span></span></span><span class="grooves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <section class="open-phone" id="opened" aria-label="Geopende telefoon">
-<div class="lid metal"><div class="speaker"></div><div class="screen"><div class="lcd-status"><span>▂▄▆ Y2K</span><span>00:00 ▰</span></div><div class="sms-header" id="smsHead">✉ INBOX / 01</div><div class="message" id="invite"><h1 id="inviteTitle" tabindex="-1">YOU'RE<br>INVITED!</h1><p id="partyText"></p><dl class="details"><dt>FOR</dt><dd id="guest"></dd><dt>DATE</dt><dd id="date"></dd><dt>TIME</dt><dd id="time"></dd><dt>WHERE</dt><dd id="place"></dd><dt>FIT</dt><dd id="dress"></dd></dl><button class="rsvp-link" id="inviteRsvp" type="button">RSVP / REPLY →</button></div><div class="message" id="reply" hidden><h1 id="replyTitle" tabindex="-1">RSVP &lt;3</h1><p id="replyText"></p><div class="rsvp-buttons"><button type="button" id="accept" aria-pressed="false">✓ Ik kom!</button><button type="button" id="decline" aria-pressed="false">× Ik kan niet</button></div><p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p></div><div class="lcd-soft"><span id="softBack">BACK</span><span id="softHint">OK: REPLY</span></div></div></div>
+<div class="lid metal"><div class="speaker"></div><div class="screen"><div class="lcd-status"><span>▂▄▆ Y2K</span><span><span id="deviceClock">--:--</span> ▰</span></div><div class="sms-header" id="smsHead">✉ INBOX / 01</div><div class="message" id="invite"><h1 id="inviteTitle" tabindex="-1">YOU'RE<br>INVITED!</h1><p id="partyText"></p><dl class="details"><dt>FOR</dt><dd id="guest"></dd><dt>DATE</dt><dd id="date"></dd><dt>TIME</dt><dd id="time"></dd><dt>WHERE</dt><dd id="place"></dd><dt>THEME</dt><dd id="dress"></dd></dl><button class="rsvp-link" id="inviteRsvp" type="button">RSVP / REPLY →</button></div><div class="message" id="reply" hidden><h1 id="replyTitle" tabindex="-1">RSVP &lt;3</h1><p id="replyText"></p><div class="rsvp-buttons"><button type="button" id="accept" aria-pressed="false">✓ Ik kom!</button><button type="button" id="decline" aria-pressed="false">× Ik kan niet</button></div><p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p></div><div class="message" id="diet" hidden><h1 id="dietTitle" tabindex="-1">DIET WISHES</h1><p>Heb je dieetwensen of allergieën? (optioneel)</p><textarea id="dietInput" rows="2" maxlength="500" aria-label="Dieetwensen of allergieën" placeholder="Bijv. vegetarisch, notenallergie"></textarea><div class="rsvp-buttons"><button type="button" id="dietSend" aria-pressed="false">Verstuur dieetwensen</button><button type="button" id="dietNone" aria-pressed="true">Geen dieetwensen</button></div><p class="rsvp-status" id="dietStatus" role="status" aria-live="polite"></p></div><div class="message" id="sent" hidden><p class="sent-icon" aria-hidden="true">✉ ✓</p><h1 id="sentTitle" tabindex="-1">MESSAGE SENT</h1><p id="sentText"></p></div><div class="lcd-soft"><span id="softBack">BACK</span><span id="softHint">OK: REPLY</span></div></div></div>
 <div class="hinge"></div><div class="base metal"><div class="navkeys"><button id="back">BACK</button><div class="dpad" role="group" aria-label="Navigatietoetsen"><button class="arrow up" id="up" aria-label="Omhoog">▲</button><button class="arrow left" id="left" aria-label="Links">◀︎</button><button class="ok" id="ok" aria-label="Bevestigen">OK</button><button class="arrow right" id="right" aria-label="Rechts">▶︎</button><button class="arrow down" id="down" aria-label="Omlaag">▼</button></div><button id="replyBtn">REPLY</button></div><div class="callkeys" aria-hidden="true"><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span></div><div class="keys" aria-hidden="true"><span class="key">1</span><span class="key">2<small>ABC</small></span><span class="key">3<small>DEF</small></span><span class="key">4<small>GHI</small></span><span class="key">5<small>JKL</small></span><span class="key">6<small>MNO</small></span><span class="key">7<small>PQRS</small></span><span class="key">8<small>TUV</small></span><span class="key">9<small>WXYZ</small></span><span class="key">*</span><span class="key">0<small>+</small></span><span class="key">#</span></div></div>
 </section>
 </div>
@@ -135,11 +139,11 @@ body:before{display:none}.party-decor{display:none}
 // ================== PAS HIER JE FEESTGEGEVENS AAN ==================
 // GitHub Pages is openbaar: zet hier geen vertrouwelijke gegevens of privéadres.
 const party = {
-  message: 'Je bent uitgenodigd voor mijn Y2K birthday party!',
-  date: 'Datum volgt',
-  time: 'Tijd volgt',
-  place: 'Via privébericht',
-  dress: 'Y2K / 2000s',
+  message: 'Je bent uitgenodigd voor mijn 21 dinner!',
+  date: '23 februari',
+  time: '17:00u',
+  place: 'Zuilenburg 23',
+  dress: 'Y2K',
   reply: 'Ben je erbij? Kies je antwoord.'
 };
 // Plak hier je eigen Formspree endpoint (https://formspree.io/f/...).
@@ -164,9 +168,23 @@ const guestCodes = {
 };
 const reserveCodes = ["542047"];// ===================================================================
 const $=id=>document.getElementById(id);
+// Local device time, refreshed while open and after returning to the page.
+function updateDeviceClock(){
+  const now=new Date();
+  const clock=$('deviceClock');
+  const value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(clock.textContent!==value)clock.textContent=value;
+}
+updateDeviceClock();
+setInterval(updateDeviceClock,1000);
+window.addEventListener('pageshow',updateDeviceClock);
+window.addEventListener('focus',updateDeviceClock);
+document.addEventListener('visibilitychange',updateDeviceClock);
+
 for(const key of ['date','time','place','dress']) $(key).textContent=party[key];
 $('partyText').textContent=party.message;$('replyText').textContent=party.reply;
-let currentGuest='Guest', currentPin='', rsvpChoice='', sending=false, selected=0;
+let currentGuest='Guest', currentPin='', rsvpChoice='', sending=false, selected=0, dietSelected=1, confirmedChoice='', sentTimer=null;
+const dinnerTime=Date.parse('2027-02-23T17:00:00+01:00');
 $('guest').textContent=currentGuest;
 let state='locked',audio,tones=[],timers=[];
 // Eigen monofone retro-ringtone. Start audio vanuit de gebruikersklik (mobiele browser).
@@ -175,17 +193,36 @@ function stopRing(){for(const n of tones){try{n.stop()}catch{}}tones=[];if(navig
 function ringtone(){stopRing();prepareAudio();$('cover').classList.add('ringing');if(navigator.vibrate)try{navigator.vibrate([100,75,100,75,180])}catch{};if(!audio)return;try{const motif=[[76,.12],[79,.12],[83,.24],[0,.12],[81,.12],[74,.12],[76,.30],[0,.18],[71,.12],[76,.12],[79,.24],[0,.12]];let at=audio.currentTime+.04;for(let repeat=0;repeat<2;repeat++){for(const [m,d] of motif){if(m){const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.035,at+.008);g.gain.setValueAtTime(.035,at+d*.68);g.gain.exponentialRampToValueAtTime(.0001,at+d*.92);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+d);tones.push(o);}at+=d;}}}catch{}}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 function later(fn,ms){timers.push(setTimeout(fn,ms));}
-function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVATE ↗';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').setAttribute('aria-hidden',String(!open));document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': ''}
+function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVATE ↗';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').setAttribute('aria-hidden',String(!open));document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();}
 $('pin').addEventListener('input',()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,6);$('error').textContent='';$('pin').removeAttribute('aria-invalid')});
-$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`${currentGuest}, je bent uitgenodigd voor mijn Y2K birthday party!`;prepareAudio();state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
+$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice=savedRsvp()?.sent?savedRsvp().choice:'';updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();state='boot';$('error').textContent='';render();later(()=>{state='ready';render();if(!confirmedChoice)ringtone();$('cover').focus({preventScroll:true});},900);});
 let replyHintTimer=null, replyVisited=false;
 function stopReplyHint(){clearTimeout(replyHintTimer);replyHintTimer=null;$('replyBtn').classList.remove('reply-glow');}
-function startReplyHint(){stopReplyHint();if(replyVisited)return;replyHintTimer=setTimeout(()=>{if(state==='open'&&$('reply').hidden&&!replyVisited)$('replyBtn').classList.add('reply-glow');},10000);}
-function inbox(){$('invite').hidden=false;$('reply').hidden=true;$('smsHead').textContent='✉ INBOX / 01';$('softHint').textContent='OK: REPLY';}
+function startReplyHint(){stopReplyHint();if(replyVisited||confirmedChoice)return;replyHintTimer=setTimeout(()=>{if(state==='open'&&$('reply').hidden&&!replyVisited)$('replyBtn').classList.add('reply-glow');},10000);}
+function showScreen(id){for(const name of ['invite','reply','diet','sent'])$(name).hidden=name!==id;}
+function inbox(){showScreen('invite');$('smsHead').textContent='✉ INBOX / 01';$('softHint').textContent='OK: REPLY';}
+function updateCountdown(){
+ const active=state==='ready'&&confirmedChoice==='Ik kom';
+ $('outer').classList.toggle('countdown',active);
+ if(state!=='ready'||!confirmedChoice)return;
+ $('live').textContent='Antwoord verzonden';
+ if(confirmedChoice!=='Ik kom'){$('outerIcon').textContent='✉ ✓';$('outerText').textContent='MESSAGE SENT';$('outerSub').textContent='TAP TO OPEN';return;}
+ const remaining=Math.max(0,Math.floor((dinnerTime-Date.now())/1000));
+ const days=Math.floor(remaining/86400),h=Math.floor(remaining/3600)%24,m=Math.floor(remaining/60)%60,sec=remaining%60;
+ const pad=n=>String(n).padStart(2,'0');
+ $('outerIcon').textContent='21 DINNER';$('outerText').textContent=remaining?days+'D '+pad(h)+':'+pad(m)+':'+pad(sec):'IT\'S TIME!';$('outerSub').textContent='23.02.27 / 17:00';
+}
+setInterval(updateCountdown,1000);document.addEventListener('visibilitychange',updateCountdown);window.addEventListener('pageshow',updateCountdown);
+function stopSentTimer(){clearTimeout(sentTimer);sentTimer=null;}
+function showSent(choice){showScreen('sent');$('smsHead').textContent='✉ OUTBOX / SENT';$('softHint').textContent='OK: CLOSE';$('sentText').textContent=choice==='Ik kom'?'Leuk dat je erbij bent! See you on 23/02/27.':'Jammer dat je er niet bij bent! Bedankt voor je reactie.';$('sentTitle').focus({preventScroll:true});stopSentTimer();sentTimer=setTimeout(()=>{if(state==='open'&&!$('sent').hidden)closePhone();},3500);}
+function updateDiet(){for(const [i,id] of ['dietSend','dietNone'].entries()){$(id).classList.toggle('selected',dietSelected===i);$(id).setAttribute('aria-pressed',String(dietSelected===i));$(id).disabled=sending;}$('dietInput').disabled=sending;}
+function showDiet(){showScreen('diet');$('smsHead').textContent='✉ REPLY / DIET';$('softHint').textContent='OK: SEND';$('dietInput').value='';dietSelected=1;updateDiet();$('dietStatus').textContent='';$('dietTitle').focus({preventScroll:true});}
+function confirmDiet(){if(sending)return;const value=$('dietInput').value.trim();if(dietSelected===0&&!value){$('dietStatus').textContent='Vul je dieetwensen in of kies Geen dieetwensen.';$('dietInput').focus();return;}if(dietSelected===1&&value){dietSelected=0;updateDiet();$('dietStatus').textContent='Je hebt iets ingevuld. Kies Verstuur dieetwensen of wis de tekst.';return;}submitRsvp('Ik kom',dietSelected===0?value:'Geen dieetwensen');}
+
 function openPhone(){if(state!=='ready')return;stopRing();state='open';inbox();render();startReplyHint();$('inviteTitle').focus({preventScroll:true});window.scrollTo(0,0);}
-function closePhone(){if(state!=='open')return;stopReplyHint();state='ready';render();$('cover').focus({preventScroll:true});}
-function reply(){if(state!=='open'||sending)return;replyVisited=true;stopReplyHint();selected=rsvpChoice==='Ik kan niet'?1:0;updateRsvp();$('invite').hidden=true;$('reply').hidden=false;$('smsHead').textContent='✉ REPLY / RSVP';$('softHint').textContent='OK: SEND';$('replyTitle').focus({preventScroll:true});}
-function reset(){if(sending)return;stopReplyHint();replyVisited=false;clearTimers();stopRing();state='locked';currentGuest='Guest';currentPin='';rsvpChoice='';updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=party.message;$('pin').value='';$('error').textContent='';render();$('pin').focus({preventScroll:true});}
+function closePhone(){if(state!=='open'||sending)return;stopSentTimer();stopReplyHint();state='ready';render();$('cover').focus({preventScroll:true});}
+function reply(){if(state!=='open'||sending)return;replyVisited=true;stopReplyHint();selected=rsvpChoice==='Ik kan niet'?1:0;updateRsvp();showScreen('reply');$('smsHead').textContent='✉ REPLY / RSVP';$('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('replyTitle').focus({preventScroll:true});}
+function reset(){if(sending)return;stopReplyHint();replyVisited=false;clearTimers();stopRing();state='locked';stopSentTimer();confirmedChoice='';currentGuest='Guest';currentPin='';rsvpChoice='';updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=party.message;$('pin').value='';$('error').textContent='';render();$('pin').focus({preventScroll:true});}
 
 function savedRsvp(){try{return JSON.parse(localStorage.getItem('y2k-rsvp-'+currentPin)||'null')}catch{return null}}
 function storeRsvp(choice,sent){try{localStorage.setItem('y2k-rsvp-'+currentPin,JSON.stringify({choice,sent}))}catch{}}
@@ -197,21 +234,23 @@ function updateRsvp(){
     $(id).setAttribute('aria-pressed',String(selected===i));
     $(id).disabled=sending;
   }
-  $('rsvpStatus').textContent=sending?'Bericht verzenden…':saved?.sent&&saved.choice===choices[selected]?'✓ Verzonden: '+saved.choice:'Geselecteerd: '+choices[selected]+'. Druk op OK.';
+  $('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('rsvpStatus').textContent=sending?'Bericht verzenden…':saved?.sent&&saved.choice===choices[selected]?'✓ Verzonden: '+saved.choice:'Geselecteerd: '+choices[selected]+'. Druk op OK.';
 }
-function moveSelection(direction){if(state!=='open'||sending)return;if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
-async function submitRsvp(choice){
+function moveSelection(direction){if(state!=='open'||sending||!$('sent').hidden)return;if(!$('diet').hidden){dietSelected=1-dietSelected;updateDiet();return;}if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
+async function submitRsvp(choice,diet='Niet van toepassing'){
   if(state!=='open'||sending||!currentPin)return;
   rsvpChoice=choice;
+  const status=$('diet').hidden?$('rsvpStatus'):$('dietStatus');
   if(!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(RSVP_ENDPOINT)){
-    $('rsvpStatus').textContent='Niet verzonden: RSVP nog niet aangesloten.';return;
+    status.textContent='Niet verzonden: RSVP nog niet aangesloten.';return;
   }
-  sending=true;updateRsvp();
+  sending=true;updateRsvp();updateDiet();status.textContent='Bericht verzenden…';
   try {
     const data = new FormData();
     data.append('naam', currentGuest);
     data.append('antwoord', choice);
-    data.append('feest', 'Y2K birthday party');
+    data.append('feest', '21 dinner');
+    data.append('dieetwensen',diet);
     const response = await fetch(RSVP_ENDPOINT, {
       method: 'POST', headers: {Accept: 'application/json'}, body: data
     });
@@ -219,27 +258,28 @@ async function submitRsvp(choice){
     if (!response.ok || result?.ok === false || result?.errors?.length) {
       const detail = result?.errors?.map(e => e.message || e.code).filter(Boolean).join('; ') || result?.error || '';
       console.error('Formspree:', response.status, result);
-      sending=false; updateRsvp();
-      $('rsvpStatus').textContent = 'Niet verzonden (' + response.status + '). ' + (typeof detail === 'string' && detail ? detail : 'Probeer opnieuw.');
+      sending=false; updateRsvp();updateDiet();
+      status.textContent = 'Niet verzonden (' + response.status + '). ' + (typeof detail === 'string' && detail ? detail : 'Probeer opnieuw.');
       return;
     }
     if (result?.ok !== true && result?.success !== true && !result?.next) {
-      sending=false; updateRsvp();
-      $('rsvpStatus').textContent='Geen bevestiging van Formspree. Controleer het dashboard.';
+      sending=false; updateRsvp();updateDiet();
+      status.textContent='Geen bevestiging van Formspree. Controleer het dashboard.';
       return;
     }
-    storeRsvp(choice,true); sending=false; updateRsvp();
-    $('rsvpStatus').textContent='✓ Antwoord verzonden: '+choice;
+    storeRsvp(choice,true); confirmedChoice=choice; sending=false; updateRsvp();updateDiet();$('dietInput').value='';showSent(choice);
   } catch (error) {
     console.error('RSVP netwerkfout:', error);
-    sending=false; updateRsvp();
-    $('rsvpStatus').textContent='Verbindingsfout. Open de online site in Safari/Chrome en probeer opnieuw.';
+    sending=false; updateRsvp();updateDiet();
+    status.textContent='Verbindingsfout. Open de online site in Safari/Chrome en probeer opnieuw.';
   }
 }
-function confirmSelection(){if(state!=='open'||sending)return;if($('reply').hidden){reply();return;}submitRsvp(choices[selected]);}
+function confirmSelection(){if(state!=='open'||sending)return;if(!$('sent').hidden){closePhone();return;}if(!$('diet').hidden){confirmDiet();return;}if($('reply').hidden){reply();return;}if(selected===0)showDiet();else submitRsvp(choices[selected]);}
 $('accept').onclick=()=>{selected=0;updateRsvp()};$('decline').onclick=()=>{selected=1;updateRsvp()};$('inviteRsvp').onclick=reply;
-$('cover').onclick=openPhone;$('back').onclick=()=>{if(sending)return;if(!$('reply').hidden){inbox();$('inviteTitle').focus({preventScroll:true})}else closePhone()};
-$('replyBtn').onclick=()=>{if($('reply').hidden)reply();else confirmSelection()};
+$('dietInput').addEventListener('input',()=>{dietSelected=$('dietInput').value.trim()?0:1;updateDiet();$('dietStatus').textContent='';});
+$('dietSend').onclick=()=>{dietSelected=0;updateDiet();confirmDiet();};$('dietNone').onclick=()=>{dietSelected=1;$('dietInput').value='';updateDiet();confirmDiet();};
+$('cover').onclick=openPhone;$('back').onclick=()=>{if(sending)return;if(!$('sent').hidden){closePhone();}else if(!$('diet').hidden){reply();}else if(!$('reply').hidden){inbox();$('inviteTitle').focus({preventScroll:true})}else closePhone()};
+$('replyBtn').onclick=confirmSelection;
 // Use touch events directly on iOS, plus ordinary click/keyboard on desktop.
 // A tap is handled once, even if Safari also synthesizes a click.
 const dpad=$('ok').parentElement;
@@ -277,6 +317,6 @@ for(const id of Object.keys(padActions)){
     padActions[id]();
   });
 }
-document.addEventListener('keydown',e=>{if(state!=='open'||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key)){if(e.key==='Enter'&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.key==='Enter')confirmSelection();else if(e.key==='Escape')$('back').click();else moveSelection(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1);}});
+document.addEventListener('keydown',e=>{if(state!=='open'||e.altKey||e.ctrlKey||e.metaKey||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key)){if(e.key==='Enter'&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.key==='Enter')confirmSelection();else if(e.key==='Escape')$('back').click();else moveSelection(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1);}});
 window.addEventListener('pagehide',()=>{stopRing();stopReplyHint();});render();
 </script></body></html>
