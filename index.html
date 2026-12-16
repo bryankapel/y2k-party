@@ -113,7 +113,7 @@ body:before{display:none}.party-decor{display:none}
 
 
 /* RSVP dietary preferences and countdown */
-#dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:16px/1.2 Arial,sans-serif;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
+#dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:16px/1.25 'Courier New',monospace;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
 #diet .rsvp-buttons{margin:6px 0;gap:4px}#diet .rsvp-buttons button{min-height:30px}#dietStatus{min-height:0}#sent{min-height:154px;text-align:center;padding:18px 8px}#sent h1{font-size:19px}#sent .sent-icon{font-size:26px;margin:0 0 7px}.outer-lcd.countdown{gap:3px}.outer-lcd.countdown .mail{font-size:11px;letter-spacing:1px}.outer-lcd.countdown #outerText{font:bold 12px/1.15 'Courier New',monospace;white-space:nowrap;letter-spacing:-.4px}.outer-lcd.countdown #outerSub{font-size:9px!important}
 
 /* Fixed-size LCD: only the content changes between menus. */
@@ -123,6 +123,9 @@ body:before{display:none}.party-decor{display:none}
 .screen > #sent{min-height:0}
 .screen > .lcd-status,.screen > .sms-header,.screen > .lcd-soft{min-width:0}
 #dietInput{height:68px;min-height:68px;max-height:68px;resize:none}
+/* Sound reminder — only visible before SIM activation. */
+.activation .sound-reminder{display:flex;align-items:center;gap:7px;margin:2px 0 0;color:#eabbdc;font:10px/1.35 'Courier New',monospace;letter-spacing:.15px;}
+.sound-reminder svg{flex:0 0 14px;opacity:.9;}
 </style>
 </head>
 <body>
@@ -139,7 +142,7 @@ body:before{display:none}.party-decor{display:none}
 <div id="live" class="live" role="status" aria-live="polite"></div>
 </div>
 <div class="control" id="controls">
-<form class="activation" id="activation" novalidate><div class="step"><span><span class="sim-icon"></span>SIM ACTIVATION</span><span></span></div><h1>Activate your SIM.</h1><p>Voer de 6-cijferige PIN van je SIM-kaart in.</p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVATE ↗</button></div><p class="error" id="error" role="alert"></p></form>
+<form class="activation" id="activation" novalidate><div class="step"><span><span class="sim-icon"></span>SIM ACTIVATION</span><span></span></div><h1>Activate your SIM.</h1><p>Voer de 6-cijferige PIN van je SIM-kaart in.</p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVATE ↗</button></div><p class="error" id="error" role="alert"></p><p class="sound-reminder" id="soundReminder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Turn on sound for the full experience.</span></p></form>
 
 </div>
 </main>
@@ -199,11 +202,44 @@ let state='locked',audio,tones=[],timers=[];
 function prepareAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audio)audio=new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}}
 function stopRing(){for(const n of tones){try{n.stop()}catch{}}tones=[];if(navigator.vibrate)try{navigator.vibrate(0)}catch{};$('cover').classList.remove('ringing');}
 function ringtone(){stopRing();prepareAudio();$('cover').classList.add('ringing');if(navigator.vibrate)try{navigator.vibrate([100,75,100,75,180])}catch{};if(!audio)return;try{const motif=[[76,.12],[79,.12],[83,.24],[0,.12],[81,.12],[74,.12],[76,.30],[0,.18],[71,.12],[76,.12],[79,.24],[0,.12]];let at=audio.currentTime+.04;for(let repeat=0;repeat<2;repeat++){for(const [m,d] of motif){if(m){const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.035,at+.008);g.gain.setValueAtTime(.035,at+d*.68);g.gain.exponentialRampToValueAtTime(.0001,at+d*.92);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+d);tones.push(o);}at+=d;}}}catch{}}
+// Original, short Y2K interface sounds; all share the ringtone's AudioContext.
+// Quiet envelopes avoid clipping. No external media or autoplay on page load.
+const soundPatterns={
+  key:[[720,.035,0,'triangle',.023,570]],
+  select:[[820,.038,0,'square',.012],[1120,.042,.044,'triangle',.025]],
+  typing:[[1020,.023,0,'triangle',.014,780]],
+  open:[[190,.055,0,'triangle',.037,90],[1250,.048,.045,'triangle',.026,540],[440,.075,.105,'sine',.032,850]],
+  sent:[[660,.085,0,'triangle',.033],[880,.085,.09,'triangle',.032],[1320,.17,.18,'triangle',.034]],
+  close:[[460,.055,0,'triangle',.027,175],[125,.070,.05,'triangle',.035,75]],
+  finish:[[460,.05,0,'triangle',.025,165],[120,.075,.05,'triangle',.031,70],[784,.11,.14,'square',.015],[988,.11,.26,'triangle',.029],[1175,.18,.38,'triangle',.03],[1568,.22,.52,'sine',.026]],
+  error:[[260,.11,0,'triangle',.025,175]]
+};
+let effectNodes=new Set(),lastTypeSound=-Infinity;
+function playEffect(name){
+  try{
+    prepareAudio();
+    if(!audio||audio.state==='closed'||document.hidden)return;
+    const pattern=soundPatterns[name];if(!pattern)return;
+    const base=audio.currentTime+.006;
+    for(const [hz,duration,offset,type,volume,endHz] of pattern){
+      const at=base+offset,o=audio.createOscillator(),g=audio.createGain();
+      o.type=type;o.frequency.setValueAtTime(hz,at);
+      if(endHz)o.frequency.exponentialRampToValueAtTime(endHz,at+duration);
+      g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(volume,at+Math.min(.008,duration*.2));
+      g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+      o.connect(g);g.connect(audio.destination);effectNodes.add(o);
+      o.onended=()=>{effectNodes.delete(o);try{o.disconnect();g.disconnect()}catch{}};
+      o.start(at);o.stop(at+duration+.005);
+    }
+  }catch{}
+}
+function stopEffects(){for(const o of effectNodes){try{o.stop()}catch{}}effectNodes.clear();}
+function typeSound(){const now=performance.now();if(now-lastTypeSound<45)return;lastTypeSound=now;playEffect('typing');}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 function later(fn,ms){timers.push(setTimeout(fn,ms));}
 function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVATE ↗';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').setAttribute('aria-hidden',String(!open));document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();}
 $('pin').addEventListener('input',()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,6);$('error').textContent='';$('pin').removeAttribute('aria-invalid')});
-$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
+$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();playEffect('key');state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
 let replyHintTimer=null, replyVisited=false;
 function stopReplyHint(){clearTimeout(replyHintTimer);replyHintTimer=null;$('replyBtn').classList.remove('reply-glow');}
 function startReplyHint(){stopReplyHint();if(replyVisited||confirmedChoice)return;replyHintTimer=setTimeout(()=>{if(state==='open'&&$('reply').hidden&&!replyVisited)$('replyBtn').classList.add('reply-glow');},10000);}
@@ -246,8 +282,8 @@ function confirmDiet(){
  $('dietInput').blur();submitRsvp('Ik kom',value);
 }
 
-function openPhone(){if(state!=='ready')return;stopRing();state='open';inbox();render();startReplyHint();$('inviteTitle').focus({preventScroll:true});window.scrollTo(0,0);}
-function closePhone(){if(state!=='open'||sending)return;stopSentTimer();stopReplyHint();state='ready';render();$('cover').focus({preventScroll:true});}
+function openPhone(){if(state!=='ready')return;stopRing();playEffect('open');state='open';inbox();render();startReplyHint();$('inviteTitle').focus({preventScroll:true});window.scrollTo(0,0);}
+function closePhone(){if(state!=='open'||sending)return;stopSentTimer();stopReplyHint();playEffect(confirmedChoice?'finish':'close');state='ready';render();$('cover').focus({preventScroll:true});}
 function reply(){if(state!=='open'||sending)return;replyVisited=true;stopReplyHint();selected=rsvpChoice==='Ik kan niet'?1:0;updateRsvp();showScreen('reply');$('smsHead').textContent='✉ REPLY / RSVP';$('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('replyTitle').focus({preventScroll:true});}
 function reset(){if(sending)return;stopReplyHint();replyVisited=false;clearTimers();stopRing();state='locked';stopSentTimer();confirmedChoice='';currentGuest='Guest';currentPin='';rsvpChoice='';updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=party.message;$('pin').value='';$('error').textContent='';render();$('pin').focus({preventScroll:true});}
 
@@ -263,7 +299,7 @@ function updateRsvp(){
   }
   $('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('rsvpStatus').textContent=sending?'Bericht verzenden…':saved?.sent&&saved.choice===choices[selected]?'✓ Verzonden: '+saved.choice:'Geselecteerd: '+choices[selected]+'. Druk op OK.';
 }
-function moveSelection(direction){if(state!=='open'||sending||!$('sent').hidden)return;if(!$('diet').hidden){if(!dietEditing){dietSelected=1-dietSelected;updateDiet();}return;}if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
+function moveSelection(direction){if(state!=='open'||sending||!$('sent').hidden)return;if(!$('diet').hidden){if(!dietEditing){playEffect('select');dietSelected=1-dietSelected;updateDiet();}else playEffect('key');return;}playEffect('select');if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
 async function submitRsvp(choice,diet='Niet van toepassing'){
   if(state!=='open'||sending||!currentPin)return;
   rsvpChoice=choice;
@@ -294,19 +330,21 @@ async function submitRsvp(choice,diet='Niet van toepassing'){
       status.textContent='Geen bevestiging van Formspree. Controleer het dashboard.';
       return;
     }
-    storeRsvp(choice,true); confirmedChoice=choice; sending=false; updateRsvp();updateDiet();$('dietInput').value='';showSent(choice);
+    storeRsvp(choice,true); confirmedChoice=choice; sending=false; updateRsvp();updateDiet();$('dietInput').value='';playEffect('sent');showSent(choice);
   } catch (error) {
     console.error('RSVP netwerkfout:', error);
     sending=false; updateRsvp();updateDiet();
     status.textContent='Verbindingsfout. Open de online site in Safari/Chrome en probeer opnieuw.';
   }
 }
-function confirmSelection(){if(state!=='open'||sending)return;if(!$('sent').hidden){closePhone();return;}if(!$('diet').hidden){confirmDiet();return;}if($('reply').hidden){reply();return;}if(selected===0)showDiet();else submitRsvp(choices[selected]);}
-$('accept').onclick=()=>{selected=0;updateRsvp()};$('decline').onclick=()=>{selected=1;updateRsvp()};$('inviteRsvp').onclick=reply;
-$('dietInput').addEventListener('input',()=>{$('dietStatus').textContent='';});
-$('dietNone').onclick=()=>{dietSelected=0;updateDiet();};$('dietWrite').onclick=openDietEntry;
-$('cover').onclick=openPhone;$('back').onclick=()=>{if(sending)return;if(!$('sent').hidden){closePhone();}else if(!$('diet').hidden){if(dietEditing)backToDietOptions();else reply();}else if(!$('reply').hidden){inbox();$('inviteTitle').focus({preventScroll:true})}else closePhone()};
+function confirmSelection(){if(state!=='open'||sending)return;if(!$('sent').hidden){closePhone();return;}playEffect('key');if(!$('diet').hidden){confirmDiet();return;}if($('reply').hidden){reply();return;}if(selected===0)showDiet();else submitRsvp(choices[selected]);}
+$('accept').onclick=()=>{if(sending)return;playEffect('select');selected=0;updateRsvp()};$('decline').onclick=()=>{if(sending)return;playEffect('select');selected=1;updateRsvp()};$('inviteRsvp').onclick=()=>{if(!sending){playEffect('key');reply();}};
+$('dietInput').addEventListener('input',()=>{$('dietStatus').textContent='';typeSound();});
+$('dietNone').onclick=()=>{if(sending)return;playEffect('select');dietSelected=0;updateDiet();};$('dietWrite').onclick=()=>{if(!sending){playEffect('select');openDietEntry();}};
+$('cover').onclick=openPhone;$('back').onclick=()=>{if(sending)return;if(!$('sent').hidden){closePhone();}else if(!$('diet').hidden){playEffect('key');if(dietEditing)backToDietOptions();else reply();}else if(!$('reply').hidden){playEffect('key');inbox();$('inviteTitle').focus({preventScroll:true})}else closePhone()};
 $('replyBtn').onclick=()=>{if($('diet').hidden)confirmSelection();};
+// The decorative number keys and call keys provide a quiet physical key sound only.
+for(const key of document.querySelectorAll('.keys .key,.callkeys > span'))key.addEventListener('click',()=>{if(state==='open'&&!sending)playEffect('key');});
 // Use touch events directly on iOS, plus ordinary click/keyboard on desktop.
 // A tap is handled once, even if Safari also synthesizes a click.
 const dpad=$('ok').parentElement;
@@ -345,5 +383,5 @@ for(const id of Object.keys(padActions)){
   });
 }
 document.addEventListener('keydown',e=>{if(state!=='open'||e.altKey||e.ctrlKey||e.metaKey||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key)){if(e.key==='Enter'&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.key==='Enter')confirmSelection();else if(e.key==='Escape')$('back').click();else moveSelection(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1);}});
-window.addEventListener('pagehide',()=>{stopRing();stopReplyHint();});render();
+window.addEventListener('pagehide',()=>{stopRing();stopEffects();stopReplyHint();});render();
 </script></body></html>
