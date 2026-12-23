@@ -113,7 +113,7 @@ body:before{display:none}.party-decor{display:none}
 
 
 /* RSVP dietary preferences and countdown */
-#dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:16px/1.25 'Courier New',monospace;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
+#dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:11px/1.25 'Courier New',monospace;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
 #diet .rsvp-buttons{margin:6px 0;gap:4px}#diet .rsvp-buttons button{min-height:30px}#dietStatus{min-height:0}#sent{min-height:154px;text-align:center;padding:18px 8px}#sent h1{font-size:19px}#sent .sent-icon{font-size:26px;margin:0 0 7px}.outer-lcd.countdown{gap:3px}.outer-lcd.countdown .mail{font-size:11px;letter-spacing:1px}.outer-lcd.countdown #outerText{font:bold 12px/1.15 'Courier New',monospace;white-space:nowrap;letter-spacing:-.4px}.outer-lcd.countdown #outerSub{font-size:9px!important}
 
 /* Fixed-size LCD: only the content changes between menus. */
@@ -264,7 +264,7 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
 <div id="live" class="live" role="status" aria-live="polite"></div>
 </div>
 <div class="control" id="controls">
-<form class="activation" id="activation" novalidate><div class="step"><span><span class="sim-icon"></span>SIM ACTIVATION</span><span></span></div><h1>Activate your SIM.</h1><p>Voer de 6-cijferige PIN van je SIM-kaart in.</p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVATE ↗</button></div><p class="error" id="error" role="alert"></p><p class="sound-reminder" id="soundReminder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Turn on sound for the full experience.</span></p></form>
+<form class="activation" id="activation" novalidate><div class="step"><span>SIM ACTIVATION</span><span></span></div><h1>Activeer je simkaart.</h1><p>Voer de 6-cijferige code van je Party Pass in.</p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVEER</button></div><p class="error" id="error" role="alert"></p><p class="sound-reminder" id="soundReminder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Zet geluid aan voor volledige ervaring.</span></p></form>
 
 </div>
 </main>
@@ -273,9 +273,9 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
 // GitHub Pages is openbaar: zet hier geen vertrouwelijke gegevens of privéadres.
 const party = {
   message: 'Je bent uitgenodigd voor mijn 21 dinner!',
-  date: '23 februari',
+  date: '20 februari',
   time: '17:00u',
-  place: 'Zuilenburg 23',
+  place: 'Prof. Winklerlaan 53',
   dress: 'Y2K',
   reply: 'Ben je erbij? Kies je antwoord.'
 };
@@ -317,7 +317,7 @@ document.addEventListener('visibilitychange',updateDeviceClock);
 for(const key of ['date','time','place','dress']) $(key).textContent=party[key];
 $('partyText').textContent=party.message;$('replyText').textContent=party.reply;
 let currentGuest='Guest', currentPin='', rsvpChoice='', sending=false, selected=0, dietSelected=0, dietEditing=false, confirmedChoice='', sentTimer=null;
-const dinnerTime=Date.parse('2027-02-23T17:00:00+01:00');
+const dinnerTime=Date.parse('2027-02-20T17:00:00+01:00');
 $('guest').textContent=currentGuest;
 let state='locked',audio,tones=[],timers=[];
 // Eigen monofone retro-ringtone. Start audio vanuit de gebruikersklik (mobiele browser).
@@ -377,7 +377,7 @@ window.addEventListener('resize',fitPhone);
 window.addEventListener('orientationchange',fitPhone);
 window.addEventListener('pageshow',fitPhone);
 
-function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVATE ↗';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').removeAttribute('aria-hidden');setFaceAccess(open);document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();fitPhone();}
+function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVEER';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').removeAttribute('aria-hidden');setFaceAccess(open);document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();fitPhone();}
 $('pin').addEventListener('input',()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,6);$('error').textContent='';$('pin').removeAttribute('aria-invalid')});
 $('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();playEffect('key');state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
 let replyHintTimer=null, replyVisited=false;
@@ -394,11 +394,11 @@ function updateCountdown(){
  const remaining=Math.max(0,Math.floor((dinnerTime-Date.now())/1000));
  const days=Math.floor(remaining/86400),h=Math.floor(remaining/3600)%24,m=Math.floor(remaining/60)%60,sec=remaining%60;
  const pad=n=>String(n).padStart(2,'0');
- $('outerIcon').textContent='21 DINNER';$('outerText').textContent=remaining?days+'D '+pad(h)+':'+pad(m)+':'+pad(sec):'IT\'S TIME!';$('outerSub').textContent='23.02.27 / 17:00';
+ $('outerIcon').textContent='21 DINNER';$('outerText').textContent=remaining?days+'D '+pad(h)+':'+pad(m)+':'+pad(sec):'IT\'S TIME!';$('outerSub').textContent='20.02.27 / 17:00';
 }
 setInterval(updateCountdown,1000);document.addEventListener('visibilitychange',updateCountdown);window.addEventListener('pageshow',updateCountdown);
 function stopSentTimer(){clearTimeout(sentTimer);sentTimer=null;}
-function showSent(choice){showScreen('sent');$('smsHead').textContent='✉ OUTBOX / SENT';$('softHint').textContent='OK: CLOSE';$('sentText').textContent=choice==='Ik kom'?'Leuk dat je erbij bent! See you on 23/02/27.':'Jammer dat je er niet bij bent! Bedankt voor je reactie.';$('sentTitle').focus({preventScroll:true});stopSentTimer();sentTimer=setTimeout(()=>{if(state==='open'&&!$('sent').hidden)closePhone();},3500);}
+function showSent(choice){showScreen('sent');$('smsHead').textContent='✉ OUTBOX / SENT';$('softHint').textContent='OK: CLOSE';$('sentText').textContent=choice==='Ik kom'?'Leuk dat je erbij bent! See you on 20/02/27.':'Jammer dat je er niet bij bent! Bedankt voor je reactie.';$('sentTitle').focus({preventScroll:true});stopSentTimer();sentTimer=setTimeout(()=>{if(state==='open'&&!$('sent').hidden)closePhone();},3500);}
 function updateDiet(){
  for(const [i,id] of ['dietNone','dietWrite'].entries()){$(id).classList.toggle('selected',dietSelected===i);$(id).setAttribute('aria-pressed',String(dietSelected===i));$(id).disabled=sending;}
  $('dietInput').disabled=sending;
@@ -451,7 +451,7 @@ function updateRsvp(){
     $(id).setAttribute('aria-pressed',String(selected===i));
     $(id).disabled=sending;
   }
-  $('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('rsvpStatus').textContent=sending?'Bericht verzenden…':saved?.sent&&saved.choice===choices[selected]?'✓ Verzonden: '+saved.choice:'Geselecteerd: '+choices[selected]+'. Druk op OK.';
+  $('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('rsvpStatus').textContent=sending?'Bericht verzenden…':'Geselecteerd: '+choices[selected]+'. Druk op OK.';
 }
 function moveSelection(direction){if(state!=='open'||sending||!$('sent').hidden)return;if(!$('diet').hidden){if(!dietEditing){playEffect('select');dietSelected=1-dietSelected;updateDiet();}else playEffect('key');return;}playEffect('select');if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
 async function submitRsvp(choice,diet='Niet van toepassing'){
