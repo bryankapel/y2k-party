@@ -58,7 +58,7 @@ body:before{display:none}.party-decor{display:none}
 .activated,#openedControls{background:#28122ee8;border:1px solid #ffc8ec;border-radius:8px;padding:12px;box-shadow:0 3px 12px #29112860}
 .live{background:#28122edb;border-radius:5px;padding:6px 9px}.live:empty{display:none}
 /* New RSVP controls are screen content, not a change to the handset. */
-.rsvp-buttons{display:grid;gap:6px;margin:9px 0}.rsvp-buttons button,.rsvp-copy{font:bold 11px/1.2 'Courier New',monospace;text-align:left;color:#1b365d;background:#edf5ff;border:1px solid #5276aa;border-radius:2px;min-height:36px;padding:6px 7px}.rsvp-buttons button[aria-pressed=true]{background:#32578e;color:#fff}.rsvp-buttons button:disabled{opacity:.55}.rsvp-copy{width:100%;margin-top:5px}.rsvp-status{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere}.rsvp-link{font: bold 10px 'Courier New',monospace;color:#254780;background:transparent;border:0;text-decoration:underline;padding:4px 0;min-height:25px}
+.rsvp-buttons{display:grid;gap:6px;margin:9px 0}.rsvp-buttons .screen-option,.rsvp-copy{font:bold 11px/1.2 'Courier New',monospace;text-align:left;color:#1b365d;background:#edf5ff;border:1px solid #5276aa;border-radius:2px;min-height:36px;padding:6px 7px}.rsvp-buttons .screen-option[aria-selected=true]{background:#32578e;color:#fff}.rsvp-buttons .screen-option:disabled{opacity:.55}.rsvp-copy{width:100%;margin-top:5px}.rsvp-status{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere}.rsvp-link{font: bold 10px 'Courier New',monospace;color:#254780;background:transparent;border:0;text-decoration:underline;padding:4px 0;min-height:25px}
 
 /* PIN layout and handset-only interaction */
 .control{width:100%;max-width:340px;margin:0 auto;padding:10px 0 16px}
@@ -80,8 +80,8 @@ body:before{display:none}.party-decor{display:none}
 .dpad .up{top:0;left:25px}.dpad .down{bottom:0;left:25px}.dpad .left{left:0;top:25px}.dpad .right{right:0;top:25px}
 .navkeys .dpad .ok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:32px;width:32px;min-width:0;padding:0;z-index:2;background:radial-gradient(circle,#ea8dc2,#a7488b);box-shadow:inset 0 1px 2px #ffdbef,0 1px 2px #704266;border:1px solid #a4779d;font-size:10px}
 .dpad .arrow:active{background:#ffffff80}.navkeys .dpad button:focus-visible{outline:2px solid #192f50;outline-offset:0}
-.rsvp-buttons button.selected{background:#32578e;color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.rsvp-buttons button.selected:before{content:'› ';font-weight:bold}
+.rsvp-buttons .screen-option.selected{background:#32578e;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.rsvp-buttons .screen-option.selected:before{content:'› ';font-weight:bold}
 .rsvp-status{min-height:28px}.lcd-soft{gap:4px}
 @media(max-height:740px){.phone-only.opened-mode .stage{padding:5px 0 10px}}
 
@@ -98,12 +98,12 @@ body:before{display:none}.party-decor{display:none}
 .dpad .up,.dpad .down{width:78px;height:23px;left:0}
 .dpad .left,.dpad .right{width:23px;height:32px;top:23px}
 .navkeys .dpad .ok{z-index:3;touch-action:manipulation}
-.rsvp-buttons button.selected,.rsvp-buttons button[aria-pressed="true"]{background:#254780!important;color:#fff!important;border-color:#173260;box-shadow:inset 0 0 0 1px #fff}
-.rsvp-buttons button:not(.selected){background:#edf5ff;color:#1b365d}
+.rsvp-buttons .screen-option.selected,.rsvp-buttons .screen-option[aria-selected="true"]{background:#254780!important;color:#fff!important;border-color:#173260;box-shadow:inset 0 0 0 1px #fff}
+.rsvp-buttons .screen-option:not(.selected){background:#edf5ff;color:#1b365d}
 
 /* Safari/iOS: native controls without overlapping hit areas. */
 .dpad{isolation:auto;overflow:visible;pointer-events:auto;-webkit-touch-callout:none;touch-action:manipulation;}
-.dpad button,.rsvp-buttons button,.navkeys>button{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;pointer-events:auto;}
+.dpad button,.rsvp-buttons .screen-option,.navkeys>button{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;pointer-events:auto;}
 .dpad .arrow{z-index:2;}
 .dpad .up,.dpad .down{height:23px;width:78px;left:0;}
 .dpad .left,.dpad .right{width:23px;height:32px;top:23px;}
@@ -114,7 +114,7 @@ body:before{display:none}.party-decor{display:none}
 
 /* RSVP dietary preferences and countdown */
 #dietInput{display:block;width:100%;min-height:54px;resize:vertical;border:1px solid #5276aa;border-radius:2px;background:#edf5ff;color:#192f50;padding:6px;font:11px/1.25 'Courier New',monospace;box-sizing:border-box;touch-action:auto;user-select:text;-webkit-user-select:text}
-#diet .rsvp-buttons{margin:6px 0;gap:4px}#diet .rsvp-buttons button{min-height:30px}#dietStatus{min-height:0}#sent{min-height:154px;text-align:center;padding:18px 8px}#sent h1{font-size:19px}#sent .sent-icon{font-size:26px;margin:0 0 7px}.outer-lcd.countdown{gap:3px}.outer-lcd.countdown .mail{font-size:11px;letter-spacing:1px}.outer-lcd.countdown #outerText{font:bold 12px/1.15 'Courier New',monospace;white-space:nowrap;letter-spacing:-.4px}.outer-lcd.countdown #outerSub{font-size:9px!important}
+#diet .rsvp-buttons{margin:6px 0;gap:4px}#diet .rsvp-buttons .screen-option{min-height:30px}#dietStatus{min-height:0}#sent{min-height:154px;text-align:center;padding:18px 8px}#sent h1{font-size:19px}#sent .sent-icon{font-size:26px;margin:0 0 7px}.outer-lcd.countdown{gap:3px}.outer-lcd.countdown .mail{font-size:11px;letter-spacing:1px}.outer-lcd.countdown #outerText{font:bold 12px/1.15 'Courier New',monospace;white-space:nowrap;letter-spacing:-.4px}.outer-lcd.countdown #outerSub{font-size:9px!important}
 
 /* Fixed-size LCD: only the content changes between menus. */
 .opened-mode .lid{padding:12px 13px 10px}
@@ -247,6 +247,48 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
 .activation .error{color:#8e144b!important;font:11px/1.3 Tahoma,Verdana,Arial,sans-serif!important}
 .activation input:focus-visible,.activation button:focus-visible{outline:2px solid #8c3d7c;outline-offset:2px}
 
+
+/* Physical keypad only: the inner LCD is a read-only display. The textarea is
+   focused by OK, never by a tap on the LCD. Keep its native keyboard available. */
+.phone .lid .screen,.phone .lid .screen *{pointer-events:none!important;cursor:default}
+.phone .lid .screen{user-select:none;-webkit-user-select:none}
+.rsvp-buttons .screen-option{box-sizing:border-box;display:flex;align-items:center;gap:4px;cursor:default}
+.rsvp-buttons .screen-option[aria-disabled="true"]{opacity:.55}
+.message .rsvp-link{font:bold 10px/1.25 'Courier New',monospace;text-decoration:none;color:#254780;min-height:0;margin:6px 0 0;padding:0}
+
+.phone .base .navkeys button:disabled{opacity:.56;cursor:default}
+
+/* A real 16px font avoids iOS Safari's automatic focus zoom. Scale only the
+   textarea visually to the same 11px as the old LCD text, not the page. */
+#dietEntry{position:relative;height:68px;min-height:68px}
+#dietInput{
+ position:absolute;left:0;top:0;width:145.454545%;height:98.909091px;min-height:98.909091px;max-height:98.909091px;
+ font:16px/1.25 'Courier New',monospace;padding:8.727273px;transform:scale(.6875);transform-origin:top left;
+ user-select:text;-webkit-user-select:text;
+}
+#dietInput:focus{outline:none;border-color:#254780;box-shadow:inset 0 0 0 1px #25478066}
+
+/* A more luminous, unmistakable countdown on the closed lid. */
+.phone .closed-phone .outer-lcd.countdown{
+ background:radial-gradient(ellipse at 50% 20%,#74265b,#371b4c 55%,#1d1735);
+ border-color:#934b89;color:#fff4fb;gap:4px;
+ box-shadow:inset 0 0 12px #ec70c759,0 0 0 1px #f4c3e3,0 0 14px 3px #ff5ac6b0;
+ animation:countdownGlow 2.8s ease-in-out infinite;
+}
+.phone .closed-phone .outer-lcd.countdown #outerIcon{
+ font:bold 10px/1.2 'Courier New',monospace;letter-spacing:.25px;color:#ffd2ec;text-shadow:0 0 6px #ff8fd6;
+}
+.phone .closed-phone .outer-lcd.countdown #outerText{
+ font:bold 16px/1.12 'Courier New',monospace;white-space:pre-line;letter-spacing:.1px;
+ color:#fff5fc;text-shadow:0 0 7px #ffbce8;
+}
+.phone .closed-phone .outer-lcd.countdown #outerSub{color:#f9c8e7;font-size:9px!important;letter-spacing:.2px}
+@keyframes countdownGlow{
+ 0%,100%{box-shadow:inset 0 0 12px #ec70c759,0 0 0 1px #f4c3e3,0 0 10px 2px #ff5ac688}
+ 50%{box-shadow:inset 0 0 15px #ec70c780,0 0 0 1px #ffd9f1,0 0 19px 4px #ff5ac6c0}
+}
+@media(prefers-reduced-motion:reduce){.phone .closed-phone .outer-lcd.countdown{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -257,8 +299,8 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
 <div class="phone-fit" id="phoneFit"><div class="phone" id="phone">
 <section class="open-phone" id="opened" aria-label="Klaptelefoon">
 <button class="closed-phone metal" id="cover" disabled aria-label="Klaptelefoon is nog vergrendeld"><span class="camera" aria-hidden="true"></span><span class="outer-bezel"><span class="outer-lcd" id="outer"><span class="mail" id="outerIcon" aria-hidden="true">▯</span><span id="outerText">INSERT SIM</span><span id="outerSub" style="font-size:9px">NO SERVICE</span></span></span><span class="grooves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rhinestones" aria-hidden="true"><span class="rhinestone large" style="--x:19%;--y:8%"></span><span class="rhinestone pink" style="--x:26%;--y:5.5%"></span><span class="rhinestone" style="--x:34%;--y:4.5%"></span><span class="rhinestone" style="--x:42%;--y:4.5%"></span><span class="rhinestone pink" style="--x:50%;--y:4.5%"></span><span class="rhinestone" style="--x:58%;--y:4.5%"></span><span class="rhinestone" style="--x:66%;--y:4.5%"></span><span class="rhinestone pink large" style="--x:74%;--y:5.5%"></span><span class="rhinestone" style="--x:81%;--y:8%"></span><span class="rhinestone" style="--x:12%;--y:13%"></span><span class="rhinestone pink" style="--x:88%;--y:13%"></span><span class="rhinestone" style="--x:8%;--y:18%"></span><span class="rhinestone" style="--x:92%;--y:18%"></span><span class="rhinestone pink" style="--x:7%;--y:23%"></span><span class="rhinestone large" style="--x:93%;--y:23%"></span><span class="rhinestone" style="--x:7%;--y:28%"></span><span class="rhinestone pink" style="--x:93%;--y:28%"></span><span class="rhinestone" style="--x:7%;--y:33%"></span><span class="rhinestone" style="--x:93%;--y:33%"></span><span class="rhinestone pink" style="--x:7%;--y:38%"></span><span class="rhinestone" style="--x:93%;--y:38%"></span><span class="rhinestone large" style="--x:7%;--y:43%"></span><span class="rhinestone pink" style="--x:93%;--y:43%"></span><span class="rhinestone" style="--x:7%;--y:48%"></span><span class="rhinestone" style="--x:93%;--y:48%"></span><span class="rhinestone pink" style="--x:7%;--y:53%"></span><span class="rhinestone" style="--x:93%;--y:53%"></span><span class="rhinestone" style="--x:7%;--y:58%"></span><span class="rhinestone pink large" style="--x:93%;--y:58%"></span><span class="rhinestone" style="--x:7%;--y:63%"></span><span class="rhinestone" style="--x:93%;--y:63%"></span><span class="rhinestone pink" style="--x:7%;--y:68%"></span><span class="rhinestone" style="--x:93%;--y:68%"></span><span class="rhinestone" style="--x:7%;--y:73%"></span><span class="rhinestone pink" style="--x:93%;--y:73%"></span><span class="rhinestone large" style="--x:8%;--y:78%"></span><span class="rhinestone" style="--x:92%;--y:78%"></span><span class="rhinestone pink" style="--x:11%;--y:83%"></span><span class="rhinestone" style="--x:89%;--y:83%"></span><span class="rhinestone" style="--x:16%;--y:87%"></span><span class="rhinestone pink" style="--x:84%;--y:87%"></span><span class="rhinestone" style="--x:22%;--y:90%"></span><span class="rhinestone large" style="--x:78%;--y:90%"></span><span class="rhinestone pink" style="--x:30%;--y:92.3%"></span><span class="rhinestone" style="--x:70%;--y:92.3%"></span><span class="rhinestone" style="--x:39%;--y:93%"></span><span class="rhinestone pink" style="--x:61%;--y:93%"></span><span class="rhinestone pink" style="--x:43%;--y:79%"></span><span class="rhinestone pink" style="--x:47%;--y:78%"></span><span class="rhinestone pink large" style="--x:50%;--y:80%"></span><span class="rhinestone pink" style="--x:53%;--y:78%"></span><span class="rhinestone pink" style="--x:57%;--y:79%"></span><span class="rhinestone pink" style="--x:41%;--y:82%"></span><span class="rhinestone pink" style="--x:59%;--y:82%"></span><span class="rhinestone pink" style="--x:44%;--y:85%"></span><span class="rhinestone pink" style="--x:56%;--y:85%"></span><span class="rhinestone pink large" style="--x:47%;--y:87%"></span><span class="rhinestone pink" style="--x:53%;--y:87%"></span><span class="rhinestone pink" style="--x:50%;--y:89%"></span></span></button>
-<div class="lid metal"><div class="speaker"></div><div class="screen"><div class="lcd-status"><span>▂▄▆ Y2K</span><span><span id="deviceClock">--:--</span> ▰</span></div><div class="sms-header" id="smsHead">✉ INBOX / 01</div><div class="message" id="invite"><h1 id="inviteTitle" tabindex="-1">YOU'RE<br>INVITED!</h1><p id="partyText"></p><dl class="details"><dt>FOR</dt><dd id="guest"></dd><dt>DATE</dt><dd id="date"></dd><dt>TIME</dt><dd id="time"></dd><dt>WHERE</dt><dd id="place"></dd><dt>THEME</dt><dd id="dress"></dd></dl><button class="rsvp-link" id="inviteRsvp" type="button">RSVP / REPLY →</button></div><div class="message" id="reply" hidden><h1 id="replyTitle" tabindex="-1">RSVP &lt;3</h1><p id="replyText"></p><div class="rsvp-buttons"><button type="button" id="accept" aria-pressed="false">✓ Ik kom!</button><button type="button" id="decline" aria-pressed="false">× Ik kan niet</button></div><p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p></div><div class="message" id="diet" hidden><h1 id="dietTitle" tabindex="-1">DIEETWENSEN</h1><p>Heb je dieetwensen of allergieën? (optioneel)</p><div class="rsvp-buttons" id="dietOptions"><button type="button" id="dietNone" aria-pressed="true">Geen dieetwensen</button><button type="button" id="dietWrite" aria-pressed="false">Vul dieetwensen in</button></div><div id="dietEntry" hidden><textarea id="dietInput" rows="3" maxlength="500" aria-label="Dieetwensen of allergieën" placeholder="Bijv. vegetarisch, notenallergie" enterkeyhint="done"></textarea></div><p class="rsvp-status" id="dietStatus" role="status" aria-live="polite"></p></div><div class="message" id="sent" hidden><p class="sent-icon" aria-hidden="true">✉ ✓</p><h1 id="sentTitle" tabindex="-1">MESSAGE SENT</h1><p id="sentText"></p></div><div class="lcd-soft"><span id="softBack">BACK</span><span id="softHint">OK: REPLY</span></div></div></div>
-<div class="hinge"></div><span class="antenna" aria-hidden="true"></span><span class="side-key" aria-hidden="true"></span><div class="base metal"><div class="navkeys"><button id="back">BACK</button><div class="dpad" role="group" aria-label="Navigatietoetsen"><button class="arrow up" id="up" aria-label="Omhoog">▲</button><button class="arrow left" id="left" aria-label="Links">◀︎</button><button class="ok" id="ok" aria-label="Bevestigen">OK</button><button class="arrow right" id="right" aria-label="Rechts">▶︎</button><button class="arrow down" id="down" aria-label="Omlaag">▼</button></div><button id="replyBtn">REPLY</button></div><div class="callkeys" aria-hidden="true"><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span></div><div class="keys" aria-hidden="true"><span class="key">1</span><span class="key">2<small>ABC</small></span><span class="key">3<small>DEF</small></span><span class="key">4<small>GHI</small></span><span class="key">5<small>JKL</small></span><span class="key">6<small>MNO</small></span><span class="key">7<small>PQRS</small></span><span class="key">8<small>TUV</small></span><span class="key">9<small>WXYZ</small></span><span class="key">*</span><span class="key">0<small>+</small></span><span class="key">#</span></div></div>
+<div class="lid metal"><div class="speaker"></div><div class="screen"><div class="lcd-status"><span>▂▄▆ Y2K</span><span><span id="deviceClock">--:--</span> ▰</span></div><div class="sms-header" id="smsHead">✉ INBOX / 01</div><div class="message" id="invite"><h1 id="inviteTitle" tabindex="-1">YOU'RE<br>INVITED!</h1><p id="partyText"></p><dl class="details"><dt>FOR</dt><dd id="guest"></dd><dt>DATE</dt><dd id="date"></dd><dt>TIME</dt><dd id="time"></dd><dt>WHERE</dt><dd id="place"></dd><dt>THEME</dt><dd id="dress"></dd></dl></div><div class="message" id="reply" hidden><h1 id="replyTitle" tabindex="-1">RSVP &lt;3</h1><p id="replyText"></p><div class="rsvp-buttons" role="listbox" aria-label="RSVP"><div class="screen-option" role="option" id="accept" aria-selected="true">✓ Ik kom!</div><div class="screen-option" role="option" id="decline" aria-selected="false">× Ik kan niet</div></div><p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p></div><div class="message" id="diet" hidden><h1 id="dietTitle" tabindex="-1">DIEETWENSEN</h1><p>Heb je dieetwensen of allergieën? (optioneel)</p><div class="rsvp-buttons" id="dietOptions" role="listbox" aria-label="Dieetwensen"><div class="screen-option" role="option" id="dietNone" aria-selected="true">Geen dieetwensen</div><div class="screen-option" role="option" id="dietWrite" aria-selected="false">Vul dieetwensen in</div></div><div id="dietEntry" hidden><textarea id="dietInput" tabindex="-1" rows="3" maxlength="500" aria-label="Dieetwensen of allergieën" placeholder="Bijv. vegetarisch, notenallergie" enterkeyhint="done"></textarea></div><p class="rsvp-status" id="dietStatus" role="status" aria-live="polite"></p></div><div class="message" id="sent" hidden><p class="sent-icon" aria-hidden="true">✉ ✓</p><h1 id="sentTitle" tabindex="-1">MESSAGE SENT</h1><p id="sentText"></p></div><div class="lcd-soft"><span id="softBack">BACK</span><span id="softHint">REPLY: RSVP</span></div></div></div>
+<div class="hinge"></div><span class="antenna" aria-hidden="true"></span><span class="side-key" aria-hidden="true"></span><div class="base metal"><div class="navkeys"><button id="back">BACK</button><div class="dpad" role="group" aria-label="Navigatietoetsen"><button class="arrow up" id="up" aria-label="Omhoog">▲</button><button class="arrow left" id="left" aria-label="Links">◀︎</button><button class="ok" id="ok" aria-label="Bevestigen" aria-disabled="true">OK</button><button class="arrow right" id="right" aria-label="Rechts">▶︎</button><button class="arrow down" id="down" aria-label="Omlaag">▼</button></div><button id="replyBtn">REPLY</button></div><div class="callkeys" aria-hidden="true"><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span><span><svg class="handset-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></span></div><div class="keys" aria-hidden="true"><span class="key">1</span><span class="key">2<small>ABC</small></span><span class="key">3<small>DEF</small></span><span class="key">4<small>GHI</small></span><span class="key">5<small>JKL</small></span><span class="key">6<small>MNO</small></span><span class="key">7<small>PQRS</small></span><span class="key">8<small>TUV</small></span><span class="key">9<small>WXYZ</small></span><span class="key">*</span><span class="key">0<small>+</small></span><span class="key">#</span></div></div>
 </section>
 </div></div>
 <div id="live" class="live" role="status" aria-live="polite"></div>
@@ -277,7 +319,7 @@ const party = {
   time: '17:00u',
   place: 'Prof. Winklerlaan 53',
   dress: 'Y2K',
-  reply: 'Ben je erbij? Kies je antwoord.'
+  reply: 'Ben je erbij? Kies met de pijltjes.'
 };
 // Plak hier je eigen Formspree endpoint (https://formspree.io/f/...).
 // Zonder endpoint wordt geen antwoord verzonden; de gast ziet een foutmelding.
@@ -379,12 +421,17 @@ window.addEventListener('pageshow',fitPhone);
 
 function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVEER';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').removeAttribute('aria-hidden');setFaceAccess(open);document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();fitPhone();}
 $('pin').addEventListener('input',()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,6);$('error').textContent='';$('pin').removeAttribute('aria-invalid')});
-$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();playEffect('key');state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
+$('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`Beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();playEffect('key');state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
 let replyHintTimer=null, replyVisited=false;
 function stopReplyHint(){clearTimeout(replyHintTimer);replyHintTimer=null;$('replyBtn').classList.remove('reply-glow');}
-function startReplyHint(){stopReplyHint();if(replyVisited||confirmedChoice)return;replyHintTimer=setTimeout(()=>{if(state==='open'&&$('reply').hidden&&!replyVisited)$('replyBtn').classList.add('reply-glow');},10000);}
-function showScreen(id){for(const name of ['invite','reply','diet','sent'])$(name).hidden=name!==id;}
-function inbox(){showScreen('invite');$('smsHead').textContent='✉ INBOX / 01';$('softHint').textContent='OK: REPLY';}
+function startReplyHint(){stopReplyHint();if(replyVisited||confirmedChoice)return;replyHintTimer=setTimeout(()=>{if(state==='open'&&!$('invite').hidden&&!replyVisited)$('replyBtn').classList.add('reply-glow');},5000);}
+function showScreen(id){
+  for(const name of ['invite','reply','diet','sent'])$(name).hidden=name!==id;
+  $(id).scrollTop=0;
+  $('ok').setAttribute('aria-disabled',String(id==='invite'));
+  $('replyBtn').disabled=id!=='invite';
+}
+function inbox(){showScreen('invite');$('smsHead').textContent='✉ INBOX / 01';$('softHint').textContent='REPLY: RSVP';replyVisited=false;if(state==='open'&&!flipping)startReplyHint();}
 function updateCountdown(){
  const active=state==='ready'&&confirmedChoice==='Ik kom';
  $('outer').classList.toggle('countdown',active);
@@ -394,13 +441,13 @@ function updateCountdown(){
  const remaining=Math.max(0,Math.floor((dinnerTime-Date.now())/1000));
  const days=Math.floor(remaining/86400),h=Math.floor(remaining/3600)%24,m=Math.floor(remaining/60)%60,sec=remaining%60;
  const pad=n=>String(n).padStart(2,'0');
- $('outerIcon').textContent='21 DINNER';$('outerText').textContent=remaining?days+'D '+pad(h)+':'+pad(m)+':'+pad(sec):'IT\'S TIME!';$('outerSub').textContent='20.02.27 / 17:00';
+ $('outerIcon').textContent='✦ COUNTDOWN ✦';$('outerText').textContent=remaining?days+' DAGEN\n'+pad(h)+':'+pad(m)+':'+pad(sec):'IT\'S TIME!';$('outerSub').textContent='20.02.27 / 17:00';
 }
 setInterval(updateCountdown,1000);document.addEventListener('visibilitychange',updateCountdown);window.addEventListener('pageshow',updateCountdown);
 function stopSentTimer(){clearTimeout(sentTimer);sentTimer=null;}
 function showSent(choice){showScreen('sent');$('smsHead').textContent='✉ OUTBOX / SENT';$('softHint').textContent='OK: CLOSE';$('sentText').textContent=choice==='Ik kom'?'Leuk dat je erbij bent! See you on 20/02/27.':'Jammer dat je er niet bij bent! Bedankt voor je reactie.';$('sentTitle').focus({preventScroll:true});stopSentTimer();sentTimer=setTimeout(()=>{if(state==='open'&&!$('sent').hidden)closePhone();},3500);}
 function updateDiet(){
- for(const [i,id] of ['dietNone','dietWrite'].entries()){$(id).classList.toggle('selected',dietSelected===i);$(id).setAttribute('aria-pressed',String(dietSelected===i));$(id).disabled=sending;}
+ for(const [i,id] of ['dietNone','dietWrite'].entries()){$(id).classList.toggle('selected',dietSelected===i);$(id).setAttribute('aria-selected',String(dietSelected===i));$(id).setAttribute('aria-disabled',String(sending));}
  $('dietInput').disabled=sending;
  if(!$('diet').hidden)$('softHint').textContent=dietEditing?'OK: SEND':dietSelected===0?'OK: SEND':'OK: NEXT';
 }
@@ -409,16 +456,16 @@ function openDietEntry(){
  if(sending||$('diet').hidden)return;
  dietEditing=true;dietSelected=1;$('dietOptions').hidden=true;$('dietEntry').hidden=false;$('dietStatus').textContent='';updateDiet();
  // Focus within the original click/touch event, not a timeout or animation, for iOS Safari.
- $('dietInput').focus();
+ $('dietInput').focus({preventScroll:true});
 }
 function backToDietOptions(){
- $('dietInput').blur();dietEditing=false;$('dietEntry').hidden=true;$('dietOptions').hidden=false;$('dietStatus').textContent='';updateDiet();$('dietWrite').focus({preventScroll:true});
+ $('dietInput').blur();dietEditing=false;$('dietEntry').hidden=true;$('dietOptions').hidden=false;$('dietStatus').textContent='';updateDiet();$('dietTitle').focus({preventScroll:true});
 }
 function confirmDiet(){
  if(sending)return;
  if(!dietEditing){if(dietSelected===0)submitRsvp('Ik kom','Geen dieetwensen');else openDietEntry();return;}
  const value=$('dietInput').value.trim();
- if(!value){$('dietStatus').textContent='Vul je dieetwensen in, of ga terug.';$('dietInput').focus();return;}
+ if(!value){$('dietStatus').textContent='Vul je dieetwensen in, of ga terug.';$('dietInput').focus({preventScroll:true});return;}
  $('dietInput').blur();submitRsvp('Ik kom',value);
 }
 
@@ -448,12 +495,17 @@ function updateRsvp(){
   const saved=savedRsvp(); if(!rsvpChoice&&saved?.sent)rsvpChoice=saved.choice;
   for(const [i,id] of ['accept','decline'].entries()){
     $(id).classList.toggle('selected',selected===i);
-    $(id).setAttribute('aria-pressed',String(selected===i));
-    $(id).disabled=sending;
+    $(id).setAttribute('aria-selected',String(selected===i));
+    $(id).setAttribute('aria-disabled',String(sending));
   }
   $('softHint').textContent=selected===0?'OK: NEXT':'OK: SEND';$('rsvpStatus').textContent=sending?'Bericht verzenden…':'Geselecteerd: '+choices[selected]+'. Druk op OK.';
 }
-function moveSelection(direction){if(state!=='open'||sending||!$('sent').hidden)return;if(!$('diet').hidden){if(!dietEditing){playEffect('select');dietSelected=1-dietSelected;updateDiet();}else playEffect('key');return;}playEffect('select');if($('reply').hidden){reply();return;}selected=selected===0?1:0;updateRsvp();}
+function moveSelection(direction){
+  if(state!=='open'||flipping||sending||!$('sent').hidden)return;
+  if(!$('invite').hidden){playEffect('key');$('invite').scrollTop+=direction*30;return;}
+  if(!$('diet').hidden){if(!dietEditing){playEffect('select');dietSelected=1-dietSelected;updateDiet();}else playEffect('key');return;}
+  if(!$('reply').hidden){playEffect('select');selected=1-selected;updateRsvp();}
+}
 async function submitRsvp(choice,diet='Niet van toepassing'){
   if(state!=='open'||sending||!currentPin)return;
   rsvpChoice=choice;
@@ -491,12 +543,18 @@ async function submitRsvp(choice,diet='Niet van toepassing'){
     status.textContent='Verbindingsfout. Open de online site in Safari/Chrome en probeer opnieuw.';
   }
 }
-function confirmSelection(){if(state!=='open'||sending)return;if(!$('sent').hidden){closePhone();return;}playEffect('key');if(!$('diet').hidden){confirmDiet();return;}if($('reply').hidden){reply();return;}if(selected===0)showDiet();else submitRsvp(choices[selected]);}
-$('accept').onclick=()=>{if(sending)return;playEffect('select');selected=0;updateRsvp()};$('decline').onclick=()=>{if(sending)return;playEffect('select');selected=1;updateRsvp()};$('inviteRsvp').onclick=()=>{if(!sending){playEffect('key');reply();}};
+function confirmSelection(){
+  if(state!=='open'||flipping||sending||!$('invite').hidden)return;
+  if(!$('sent').hidden){closePhone();return;}
+  playEffect('key');
+  if(!$('diet').hidden){confirmDiet();return;}
+  if(!$('reply').hidden){if(selected===0)showDiet();else submitRsvp(choices[selected]);}
+}
+// The LCD's RSVP options are display-only.
 $('dietInput').addEventListener('input',()=>{$('dietStatus').textContent='';typeSound();});
-$('dietNone').onclick=()=>{if(sending)return;playEffect('select');dietSelected=0;updateDiet();};$('dietWrite').onclick=()=>{if(!sending){playEffect('select');openDietEntry();}};
+// The diet options are also selected only by the d-pad.
 $('cover').onclick=openPhone;$('back').onclick=()=>{if(sending)return;if(!$('sent').hidden){closePhone();}else if(!$('diet').hidden){playEffect('key');if(dietEditing)backToDietOptions();else reply();}else if(!$('reply').hidden){playEffect('key');inbox();$('inviteTitle').focus({preventScroll:true})}else closePhone()};
-$('replyBtn').onclick=()=>{if($('diet').hidden)confirmSelection();};
+$('replyBtn').onclick=()=>{if(state==='open'&&!flipping&&!sending&&!$('invite').hidden){playEffect('key');reply();}};
 // The decorative number keys and call keys provide a quiet physical key sound only.
 for(const key of document.querySelectorAll('.keys .key,.callkeys > span'))key.addEventListener('click',()=>{if(state==='open'&&!sending)playEffect('key');});
 // Use touch events directly on iOS, plus ordinary click/keyboard on desktop.
