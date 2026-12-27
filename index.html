@@ -243,17 +243,40 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
   box-shadow:inset 0 0 0 1px #fff7,0 2px 0 #885c82; -webkit-appearance:none;appearance:none;
 }
 .activation .pinrow .primary:active{transform:translateY(1px);border-top-color:#93638a;border-left-color:#93638a;box-shadow:inset 1px 1px 3px #81547d55}
-/* Retro pink sound notice, with the same beveled chrome-pink palette. */
-.activation .sound-reminder{
- color:#553b56;font:11px/1.3 Tahoma,Verdana,Arial,sans-serif;letter-spacing:0;
- display:block;text-align:left;
- background:linear-gradient(180deg,#fff3fb 0%,#f7dcea 55%,#edc9e0 100%);
- border:0;border-top:1px solid #fff8fd;border-bottom:1px solid #b98fb1;
- border-radius:0;box-shadow:inset 0 1px #fff5;
- padding:7px 12px;margin:2px -12px;
+/* Sound reminder appears only when the PIN field is first used. */
+.sound-dialog{
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(340px,calc(100vw - 32px));height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);
+ padding:0;overflow:auto;text-align:left;color:#381b39;font-family:Tahoma,Verdana,Arial,sans-serif;
+ background:linear-gradient(180deg,#f7e3ef 0%,#eac6dc 55%,#deb5d3 100%);
+ border:2px solid #c6a9c5;border-top-color:#fff8fd;border-left-color:#fff8fd;
+ border-right-color:#775a7b;border-bottom-color:#775a7b;border-radius:6px;
+ box-shadow:inset 0 0 0 1px #fff9,0 0 0 1px #4f3957,5px 8px 0 #140c1c70,0 16px 40px #180b20aa;z-index:10001;
 }
-.activation .sound-reminder strong{display:block;color:#602453;font-size:12px;line-height:1.2;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px;text-shadow:0 1px #fff9}
-.activation .sound-reminder .sound-detail{display:block;color:#553b56}
+.sound-dialog:not([open]){display:none}
+.sound-dialog::backdrop{background:#180b2094}
+body.sound-dialog-fallback::after{content:'';position:fixed;inset:0;background:#180b2094;z-index:10000}
+.sound-dialog .dialog-bar{
+ min-height:27px;padding:5px 14px;display:flex;align-items:center;
+ background:linear-gradient(180deg,#fff1fb 0%,#ecb7d7 45%,#c16a9e 49%,#d98cb9 100%);
+ border-bottom:1px solid #8a4c80;box-shadow:inset 0 1px #fff9;
+ color:#41203f;font:bold 10px/1.2 Tahoma,Verdana,Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px #fff8;
+}
+.sound-dialog .dialog-body{padding:14px;display:grid;gap:11px}
+.sound-dialog h2{margin:0;color:#602453;font:bold italic 22px/1.1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;text-shadow:0 1px #fff}
+.sound-dialog p{margin:0;color:#553b56;font:12px/1.5 Tahoma,Verdana,Arial,sans-serif}
+.sound-dialog .dialog-confirm{
+ width:100%;min-height:43px;padding:8px 12px;color:#542044;
+ font:bold 12px/1.2 Tahoma,Verdana,Arial,sans-serif;text-shadow:0 1px #ffedf9;
+ background:linear-gradient(180deg,#fff4fc 0%,#f8c5e1 45%,#db83b5 49%,#edadd1 100%);
+ border:2px solid #9d638f;border-top-color:#fff8fd;border-left-color:#fff8fd;border-radius:5px;
+ box-shadow:inset 0 0 0 1px #fff7,0 2px 0 #885c82;-webkit-appearance:none;appearance:none;
+}
+.sound-dialog .dialog-confirm:active{transform:translateY(1px);box-shadow:inset 1px 1px 3px #81547d55}
+.sound-dialog .dialog-skip{
+ justify-self:center;background:none;border:0;padding:5px 8px;min-height:28px;color:#602453;
+ text-decoration:underline;font:11px/1.2 Tahoma,Verdana,Arial,sans-serif;
+}
+.sound-dialog button:focus-visible{outline:2px solid #8c3d7c;outline-offset:2px}
 .activation .error{color:#8e144b!important;font:11px/1.3 Tahoma,Verdana,Arial,sans-serif!important}
 .activation input:focus-visible,.activation button:focus-visible{outline:2px solid #8c3d7c;outline-offset:2px}
 
@@ -316,10 +339,19 @@ body{--page-top:max(16px,env(safe-area-inset-top));--page-bottom:max(16px,env(sa
 <div id="live" class="live" role="status" aria-live="polite"></div>
 </div>
 <div class="control" id="controls">
-<form class="activation" id="activation" novalidate><div class="step"><span>SIM ACTIVATION</span><span></span></div><h1>Activeer je simkaart.</h1><p>Voer de 6-cijferige code van je Party Pass in.</p><p class="sound-reminder" id="soundReminder"><strong>Zet je geluid aan!</strong><span class="sound-detail">Schakel de stille modus uit en zet je volume hoger.</span></p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVEER</button></div><p class="error" id="error" role="alert"></p></form>
+<form class="activation" id="activation" novalidate><div class="step"><span>SIM ACTIVATION</span><span></span></div><h1>Activeer je simkaart.</h1><p>Voer de 6-cijferige code van je Party Pass in.</p><label for="pin" class="code-label">PIN CODE</label><div class="pinrow"><input id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" aria-describedby="error" required><button class="primary" id="activate" type="submit">ACTIVEER</button></div><p class="error" id="error" role="alert"></p></form>
 
 </div>
 </main>
+<dialog class="sound-dialog" id="soundDialog" aria-modal="true" aria-labelledby="soundDialogTitle" aria-describedby="soundDialogText">
+  <div class="dialog-bar">GELUID</div>
+  <div class="dialog-body">
+    <h2 id="soundDialogTitle">Zet je geluid aan!</h2>
+    <p id="soundDialogText">Schakel de stille modus uit en zet je volume hoger voor de volledige ervaring.</p>
+    <button class="dialog-confirm" id="soundConfirm" type="button" autofocus>Geluid staat aan</button>
+    <button class="dialog-skip" id="soundSkip" type="button">Verder zonder geluid</button>
+  </div>
+</dialog>
 <script>
 // ================== PAS HIER JE FEESTGEGEVENS AAN ==================
 // GitHub Pages is openbaar: zet hier geen vertrouwelijke gegevens of privéadres.
@@ -430,6 +462,48 @@ window.addEventListener('orientationchange',fitPhone);
 window.addEventListener('pageshow',fitPhone);
 
 function render(){const locked=state==='locked',boot=state==='boot',ready=state==='ready',open=state==='open';$('controls').hidden=!locked;$('activation').hidden=!locked;document.body.classList.toggle('phone-only',!locked);$('pin').disabled=boot;$('activate').disabled=boot;$('activate').textContent=boot?'WAIT…':'ACTIVEER';$('cover').disabled=!ready;$('cover').setAttribute('aria-label',ready?'Klap de telefoon open':'Klaptelefoon is nog vergrendeld');$('phone').classList.toggle('opened',open);$('opened').removeAttribute('aria-hidden');setFaceAccess(open);document.body.classList.toggle('opened-mode',open);$('outer').classList.toggle('on',!locked);$('outer').classList.toggle('boot',boot);$('outerIcon').textContent=locked?'▯':boot?'▂▄▆':'✉';$('outerText').textContent=locked?'INSERT SIM':boot?'CONNECTING':'1 NEW MESSAGE';$('outerSub').textContent=locked?'NO SERVICE':boot?'GSM NETWORK':'TAP TO OPEN';$('live').textContent=boot?'Searching for network…':ready?'✉ INCOMING MESSAGE': '';updateCountdown();fitPhone();}
+// A website cannot reliably read the hardware ringer/silent switch or volume.
+const SOUND_NOTICE_KEY='y2k-sound-notice-v1';
+let soundNoticeReviewed=false,soundDialogOpen=false;
+try{soundNoticeReviewed=['on','skip'].includes(sessionStorage.getItem(SOUND_NOTICE_KEY));}catch{}
+function showSoundDialog(){
+ if(state!=='locked'||soundNoticeReviewed||soundDialogOpen)return;
+ soundDialogOpen=true;
+ $('pin').blur();
+ const dialog=$('soundDialog');
+ if(typeof dialog.showModal==='function'){
+   try{dialog.showModal();}catch{dialog.setAttribute('open','');$('app').inert=true;document.body.classList.add('sound-dialog-fallback');}
+ }else{dialog.setAttribute('open','');$('app').inert=true;document.body.classList.add('sound-dialog-fallback');}
+ $('soundConfirm').focus({preventScroll:true});
+}
+function finishSoundDialog(choice){
+ if(!soundDialogOpen)return;
+ soundNoticeReviewed=true;soundDialogOpen=false;
+ try{sessionStorage.setItem(SOUND_NOTICE_KEY,choice);}catch{}
+ const dialog=$('soundDialog');
+ if(document.body.classList.contains('sound-dialog-fallback')){
+   dialog.removeAttribute('open');$('app').inert=false;document.body.classList.remove('sound-dialog-fallback');
+ }else if(dialog.open&&typeof dialog.close==='function'){dialog.close();}
+ else{dialog.removeAttribute('open');}
+ // Refocus synchronously in the confirmation tap so the iPhone keypad opens.
+ if(state==='locked')$('pin').focus({preventScroll:true});
+}
+$('pin').addEventListener('pointerdown',e=>{
+ if(state==='locked'&&!soundNoticeReviewed&&!soundDialogOpen&&e.button===0){
+   if(e.cancelable)e.preventDefault();showSoundDialog();
+ }
+});
+$('pin').addEventListener('focus',showSoundDialog);
+$('soundConfirm').addEventListener('click',()=>finishSoundDialog('on'));
+$('soundSkip').addEventListener('click',()=>finishSoundDialog('skip'));
+$('soundDialog').addEventListener('cancel',e=>{e.preventDefault();finishSoundDialog('skip');});
+$('soundDialog').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('sound-dialog-fallback')){e.preventDefault();finishSoundDialog('skip');}
+ if(e.key==='Tab'&&document.body.classList.contains('sound-dialog-fallback')){
+   if(e.shiftKey&&document.activeElement===$('soundConfirm')){e.preventDefault();$('soundSkip').focus();}
+   else if(!e.shiftKey&&document.activeElement===$('soundSkip')){e.preventDefault();$('soundConfirm').focus();}
+ }
+});
 $('pin').addEventListener('input',()=>{$('pin').value=$('pin').value.replace(/\D/g,'').slice(0,6);$('error').textContent='';$('pin').removeAttribute('aria-invalid')});
 $('activation').addEventListener('submit',e=>{e.preventDefault();if(state!=='locked')return;const pin=$('pin').value.trim();if(!(pin in guestCodes) && !reserveCodes.includes(pin)){$('error').textContent='Ongeldige SIM-code. Probeer de code op je kaart.';$('pin').setAttribute('aria-invalid','true');$('pin').focus();return;}currentGuest = guestCodes[pin] || 'Special Guest';currentPin=pin;rsvpChoice='';confirmedChoice='';replyVisited=false;updateRsvp();$('guest').textContent=currentGuest;$('partyText').textContent=`Beste ${currentGuest}, je bent uitgenodigd voor mijn 21 dinner!`;prepareAudio();playEffect('key');state='boot';$('error').textContent='';render();later(()=>{state='ready';render();ringtone();$('cover').focus({preventScroll:true});},900);});
 let replyHintTimer=null, replyVisited=false;
